@@ -1,0 +1,27 @@
+<main class="page">
+  <section class="calculator" aria-label="Calculadora">
+    <header class="heading">
+      <p class="eyebrow">CALCULADORA</p>
+      <h1>Haz tus cuentas.</h1>
+    </header>
+
+    <div class="screen" aria-live="polite" aria-atomic="true">
+      <p class="expression">{{ calculator.expression() || ' ' }}</p>
+      <output class="display">{{ calculator.display() }}</output>
+    </div>
+
+    <div class="keypad">
+      @for (button of buttons; track button.label) {
+        <button
+          type="button"
+          [class]="button.className || ''"
+          [attr.aria-label]="button.label === 'AC' ? 'Borrar todo' : button.label"
+          (click)="press(button)"
+        >
+          {{ button.label }}
+        </button>
+      }
+    </div>
+    <p class="footnote">Operaciones sencillas, resultados claros.</p>
+  </section>
+</main>
